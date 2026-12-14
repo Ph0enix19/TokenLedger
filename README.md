@@ -36,10 +36,10 @@ AI apps can become expensive and hard to audit when every feature calls model AP
 
 ## My Role / Contribution
 
-The repo shows backend gateway work, MCP tooling, Postgres schema, Next.js dashboard, and tests. The exact individual contribution split is not visible from code alone.
+Solo engineering project designed and built end-to-end:
 
-- [TODO: clarify whether TokenLedger is solo work or team work]
-- [TODO: clarify your strongest ownership areas: gateway, dashboard, MCP, cache, database, tests, or architecture]
+- Architected and implemented the FastAPI LLM gateway (`POST /v1/chat`), `X-API-Key` middleware, pre-call PII and secret blocking, heuristic Groq model routing, and MYR cost tracking.
+- Designed the PostgreSQL + pgvector schema, semantic cache hooks (`nomic-embed-text`), streamable HTTP MCP tool server (`@cost`, `@docs`, `@budget`), Next.js App Router dashboard, Docker Compose stack, and pytest suite.
 
 ## Project Structure
 
@@ -83,8 +83,8 @@ TokenLedger/
 
 ### Prerequisites
 
-- Python 3.11+ [TODO: clarify exact supported Python version]
-- Node.js 20+ [TODO: clarify exact supported Node version for Next 16]
+- Python 3.11+
+- Node.js 20+
 - Docker Desktop
 - Groq API key
 - Optional Ollama with `nomic-embed-text` pulled for semantic cache behavior
@@ -177,12 +177,13 @@ Invoke-RestMethod "http://127.0.0.1:8000/ready"
 Invoke-RestMethod "http://127.0.0.1:8000/v1/dashboard/stats"
 ```
 
-## Screenshots / Demo
+## Dashboard Walkthrough
 
-- [TODO: add dashboard overview screenshot]
-- [TODO: add chat playground and pipeline trace screenshot]
-- [TODO: add audit log screenshot]
-- [TODO: add deployment link if hosted]
+After running the local stack above, open `http://localhost:3000` to explore:
+
+- Overview cards and Recharts cost/model breakdown backed by PostgreSQL request logs.
+- Interactive chat playground with live pipeline trace showing PII checks, routing choice, cache hits, and `@cost`, `@docs`, and `@budget` MCP context calls.
+- Audit log table with per-request latency, token counts, MYR cost, and blocked-prompt records.
 
 ## Current Status
 
